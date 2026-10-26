@@ -5,9 +5,12 @@ using MadNLP
 using NLPModels
 
 # MadNLP subproblem solver
-mutable struct MadNLPEnveloptSubSolver <: Envelopt.AbstractEnveloptSubSolver
-  solver::MadNLPSolver
-  stats::MadNLP.MadNLPExecutionStats
+mutable struct MadNLPEnveloptSubSolver{
+  SOLVER <: MadNLPSolver,
+  STATS <: MadNLP.MadNLPExecutionStats,
+} <: Envelopt.AbstractEnveloptSubSolver
+  solver::SOLVER
+  stats::STATS
   name::String
 end
 
